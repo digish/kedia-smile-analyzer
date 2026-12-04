@@ -1,4 +1,4 @@
-import type { RawStockMetrics } from '../shared/types.ts';
+import type { RawStockMetrics } from '../types.ts';
 import { fetchChartMeta } from './yahooChart.ts';
 import { yahooQuoteSummary } from './yahooSession.ts';
 

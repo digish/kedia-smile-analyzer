@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILD_META } from '../shared/buildMeta.ts';
-import { AnalyzeError, runAnalyze } from './analyzeRequest.ts';
+import { AnalyzeError, runAnalyze } from '../shared/analyze/runAnalyze.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, '..', 'dist');

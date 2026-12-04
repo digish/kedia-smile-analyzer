@@ -1,14 +1,10 @@
-import { AnalyzeError, runAnalyze } from '../../../server/analyzeRequest.ts';
+import { AnalyzeError, runAnalyze } from '../../../shared/analyze/runAnalyze.ts';
 import { apiError, apiJson, beginApiRequest, logApi } from '../../lib/apiLog.ts';
 
 export async function GET(request: Request) {
   const ctx = beginApiRequest(request, 'analyze');
-  logApi(ctx, 'analyze_probe', { note: 'use POST with JSON body' });
-  return apiJson(ctx, {
-    analyzeRoute: true,
-    methods: ['POST'],
-    example: { symbols: ['RELIANCE'], weights: {} },
-  });
+  logApi(ctx, 'analyze_smoke');
+  return apiJson(ctx, { ok: true, analyzeRoute: true });
 }
 
 export async function POST(request: Request) {
