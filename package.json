@@ -12,7 +12,8 @@
     "start": "NODE_ENV=production tsx server/index.ts",
     "start:api": "tsx server/index.ts",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "report:watchlist": "tsx scripts/generate-watchlist-report.ts"
   },
   "dependencies": {
     "concurrently": "^10.1.0",

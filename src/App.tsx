@@ -128,6 +128,8 @@ export default function App() {
       <footer className="disclaimer">
         <BuildVersion />
         <p>
+          <a href="/reports/watchlist.html">Latest watchlist report</a>
+          {' · '}
           Data via Yahoo Finance (delayed). Methodology uses transparent heuristics on public
           fundamentals — verify before acting.
         </p>
