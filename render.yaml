@@ -1,0 +1,15 @@
+# Optional: deploy on Render (free web service) if not using Cursor publish-app.
+# Connect repo at render.com → New Blueprint → uses this file.
+services:
+  - type: web
+    name: kedia-smile-analyzer
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"

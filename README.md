@@ -6,11 +6,13 @@ Educational Vijay Kedia–style stock screener for **NSE** symbols. Paste a watc
 
 ## Use on iPhone (no Mac required)
 
-1. Open the **live app** in Safari (HTTPS): ask the maintainer for the current `cursor.com` app URL, or use the link from the project’s Cursor publish dashboard after deploy.
-2. Run an analysis, then **Share → Add to Home Screen** for a full-screen app icon (PWA).
-3. Works on cellular or any Wi‑Fi — your laptop does not need to be on.
+1. Open the **hosted HTTPS app** in Safari (production deploy — not your laptop).
+   - **Cursor Apps (recommended):** confirm the pending publish for slug **`kedia-smile`** in Cursor, choose **Public** access, and use the HTTPS URL from the publish dialog (pattern like `https://<your-slug>.<apps-host>`).
+   - **Render (alternative):** connect this GitHub repo as a [Blueprint](https://render.com/docs/blueprint-spec) using `render.yaml` (free web service, `npm run build` + `npm start`).
+2. Tap **Analyze watchlist**, then **Share → Add to Home Screen** for a full-screen PWA icon.
+3. Works on cellular or any Wi‑Fi — no dev server or Mac required.
 
-The same build serves the React UI and the Yahoo-backed `/api` routes from one origin, so Analyze works from the home-screen app without extra setup.
+The production server serves the React UI and Yahoo-backed `/api` on the **same origin**, so Analyze works from the home-screen app.
 
 ## Quick start (developers)
 
