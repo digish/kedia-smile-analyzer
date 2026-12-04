@@ -1,6 +1,6 @@
 import type { ScoredStock, Weights } from '../shared/types.ts';
 import { DEFAULT_WEIGHTS } from '../shared/types.ts';
-import { scoreStocks } from '../src/scoring/index.ts';
+import { scoreStocks } from '../shared/scoring/index.ts';
 import { fetchMany } from './fetchStock.ts';
 
 export type AnalyzeBody = { symbols?: string[]; weights?: Weights };

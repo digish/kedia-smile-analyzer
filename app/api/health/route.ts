@@ -1,3 +1,15 @@
-export async function GET() {
-  return Response.json({ ok: true, service: 'kedia-smile-analyzer' });
+import { BUILD_META } from '../../../shared/buildMeta.ts';
+import { apiJson, beginApiRequest, logApi } from '../../lib/apiLog.ts';
+
+export async function GET(request: Request) {
+  const ctx = beginApiRequest(request, 'health');
+  logApi(ctx, 'health_ok');
+  return apiJson(ctx, {
+    ok: true,
+    service: 'kedia-smile-analyzer',
+    analyzeRoute: true,
+    version: BUILD_META.version,
+    gitSha: BUILD_META.gitSha,
+    builtAt: BUILD_META.builtAt,
+  });
 }

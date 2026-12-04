@@ -4,7 +4,7 @@ import type {
   RawStockMetrics,
   ScoredStock,
   Weights,
-} from '../../shared/types.ts';
+} from '../types.ts';
 import { scoreAnimalInstinct } from './animalInstinct.ts';
 import { scoreKpc } from './kpc.ts';
 import { scoreManagement } from './management.ts';

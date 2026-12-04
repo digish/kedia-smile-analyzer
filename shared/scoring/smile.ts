@@ -1,4 +1,4 @@
-import type { RawStockMetrics } from '../../shared/types.ts';
+import type { RawStockMetrics } from '../types.ts';
 import { average, higherIsBetter, lowerIsBetter, sweetSpot } from './utils.ts';
 
 export interface SmileResult {
