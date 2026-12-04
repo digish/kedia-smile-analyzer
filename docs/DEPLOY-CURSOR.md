@@ -1,0 +1,49 @@
+# Deploy on Cursor Apps (iPhone / public HTTPS)
+
+This app runs as **one Node process**: Vite-built UI (`dist/`) plus `/api` (Yahoo Finance scoring). Cursor Apps hosting runs `npm run build` and `npm start`.
+
+## What you need
+
+- A **Cloud Agent** run that built this repo (not local-only Agent).
+- **No Mac required** — confirm publish from **Cursor on iPhone**, iPad, or desktop browser at [cursor.com](https://cursor.com).
+
+## Publish or republish
+
+1. Open the agent run that proposed the app (see your Project **smile_analysis** thread or [cursor.com/agents](https://cursor.com/agents)).
+2. Find **Publish**:
+   - **App pill** or **Unpublished** card for slug **`kedia-smile`** at the top of that agent chat, or
+   - **Publish** on the preview tray after the agent finishes, or
+   - **Desktop Cursor** → same agent chat (mobile web sometimes hides the card — try desktop or wider browser).
+3. In the **Publish App** dialog:
+   - Slug: **`kedia-smile`** (edit only if this name is taken).
+   - Access: **Public** (anyone with the link; needed for iPhone without Cursor sign-in every visit).
+   - Accept **publishing terms** in the dialog (required once).
+4. Wait for security checks. If they fail, fix the listed issues in the repo, push to `main`, and ask the agent to **republish**.
+
+### If you do not see Publish
+
+- Sign in as the **repo owner** (the account that started the Cloud Agent).
+- **Dismiss** an old pending proposal if the UI offers it, then message the agent: **republish**.
+- Update the Cursor app; terms must appear in the publish dialog (update Cursor if they do not).
+- Try **desktop** Cursor or a desktop browser on [cursor.com/agents](https://cursor.com/agents) — the publish card is easier to find than on a narrow phone layout.
+
+The agent **cannot** click Publish for you. The **HTTPS URL** is shown only after you confirm publish — do not use guessed links.
+
+## Use on iPhone after publish
+
+1. Open the **HTTPS URL** from the publish success message in **Safari**.
+2. Tap **Analyze watchlist** (needs network for Yahoo data).
+3. **Share → Add to Home Screen** for the PWA icon.
+
+## Developer checks before publish
+
+```bash
+npm install
+npm run build
+npm start
+# http://localhost:3001 — UI and /api/health
+```
+
+## Alternative: Render
+
+See `render.yaml` in the repo root for a free Render web service (GitHub Blueprint). Use this if you prefer not to use Cursor Apps.
