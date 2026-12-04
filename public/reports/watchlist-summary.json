@@ -1,0 +1,42 @@
+{
+  "runLabelIst": "4 December 2026 at 12:12 pm",
+  "symbolCount": 31,
+  "fetchFailures": [
+    "NSE"
+  ],
+  "weights": {
+    "smile": 0.2,
+    "rise": 0.2,
+    "kpc": 0.15,
+    "managementTier": 0.15,
+    "storyVsMoney": 0.15,
+    "animalInstinct": 0.15
+  },
+  "top5": [
+    {
+      "symbol": "TITAN",
+      "growthIndex": 43.225,
+      "name": "Titan Company Limited"
+    },
+    {
+      "symbol": "JSWINFRA",
+      "growthIndex": 43.225,
+      "name": "JSW Infrastructure Limited"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "growthIndex": 43.225,
+      "name": "Tata Consumer Products Limited"
+    },
+    {
+      "symbol": "INDIGO",
+      "growthIndex": 43.225,
+      "name": "InterGlobe Aviation Limited"
+    },
+    {
+      "symbol": "ADANIENT",
+      "growthIndex": 43.225,
+      "name": "Adani Enterprises Limited"
+    }
+  ]
+}
