@@ -58,10 +58,10 @@ export function FactorCharts({ stock, compare }: Props) {
       <div className="chart-grid">
         <div className="chart-card">
           <h3>Radar (selected)</h3>
-          <ResponsiveContainer width="100%" height={280}>
+          <ResponsiveContainer width="100%" height={260}>
             <RadarChart data={radarData}>
               <PolarGrid />
-              <PolarAngleAxis dataKey="factor" tick={{ fontSize: 11 }} />
+              <PolarAngleAxis dataKey="factor" tick={{ fontSize: 10 }} />
               <Radar
                 name={stock.metrics.symbol}
                 dataKey="score"
@@ -75,12 +75,12 @@ export function FactorCharts({ stock, compare }: Props) {
         </div>
         <div className="chart-card">
           <h3>Factor bars (top picks)</h3>
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={barData} margin={{ left: 8, right: 8 }}>
-              <XAxis dataKey="symbol" />
-              <YAxis domain={[0, 100]} />
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={barData} margin={{ left: 0, right: 4, bottom: 4 }}>
+              <XAxis dataKey="symbol" tick={{ fontSize: 11 }} />
+              <YAxis domain={[0, 100]} width={32} tick={{ fontSize: 10 }} />
               <Tooltip />
-              <Legend />
+              <Legend wrapperStyle={{ fontSize: '11px' }} />
               <Bar dataKey="smile" name="SMILE" fill="#0d9488" />
               <Bar dataKey="rise" name="RISE" fill="#2563eb" />
               <Bar dataKey="kpc" name="KPC" fill="#7c3aed" />
