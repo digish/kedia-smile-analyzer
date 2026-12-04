@@ -1,56 +1,19 @@
+import { execSync } from 'node:child_process'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { VitePWA } from 'vite-plugin-pwa'
+
+function buildMetaPlugin() {
+  return {
+    name: 'kedia-build-meta',
+    buildStart() {
+      execSync('node scripts/write-build-meta.mjs', { stdio: 'inherit' })
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-icon.svg'],
-      manifest: {
-        name: 'Kedia SMILE Analyzer',
-        short_name: 'Kedia',
-        description:
-          'Educational Vijay Kedia–style NSE stock screener (SMILE, RISE, KPC)',
-        theme_color: '#0f1419',
-        background_color: '#0f1419',
-        display: 'standalone',
-        scope: '/',
-        start_url: '/',
-        icons: [
-          {
-            src: 'pwa-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: 'pwa-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
-          {
-            src: 'pwa-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
-            handler: 'NetworkOnly',
-          },
-        ],
-      },
-    }),
-  ],
+  plugins: [buildMetaPlugin(), react()],
   server: {
     host: true,
     proxy: {

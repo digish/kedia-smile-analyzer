@@ -1,6 +1,8 @@
 # Deploy on Cursor Apps (iPhone / public HTTPS)
 
-Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Route handlers must be **edge-compatible** (Web `fetch` only — no Node-only packages in the import tree). Yahoo data uses `server/yahooChart.ts` / `server/yahooSession.ts`. Local dev and Render still use Express (`npm start`), which mirrors the same `/api` paths.
+Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Handlers must be **edge-compatible** (Web `fetch` only) and should import shared code from `shared/` (not `server/` — Express-only). Analyze logic lives in `shared/analyze/`; Yahoo fetch is there too. Local dev and Render use Express (`npm start`), which mirrors the same `/api` paths.
+
+After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyzeRoute":true}`; `GET /api/debug` → JSON with `gitSha`; `POST /api/analyze` with symbols → 200 scores. Footer shows commit sha when the build step ran `scripts/write-build-meta.mjs` (also triggered from the Vite `buildStart` hook).
 
 ## What you need
 

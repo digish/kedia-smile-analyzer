@@ -12,8 +12,10 @@ function shortSha(value) {
 function resolveGitSha() {
   const envKeys = [
     'CURSOR_GIT_COMMIT_SHA',
+    'CURSOR_COMMIT_SHA',
     'SOURCE_COMMIT',
     'GITHUB_SHA',
+    'GITHUB_COMMIT_SHA',
     'VERCEL_GIT_COMMIT_SHA',
     'COMMIT_SHA',
     'RENDER_GIT_COMMIT',
