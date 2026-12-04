@@ -1,6 +1,6 @@
 # Deploy on Cursor Apps (iPhone / public HTTPS)
 
-This app runs as **one Node process**: Vite-built UI (`dist/`) plus `/api` (Yahoo Finance scoring). Cursor Apps hosting runs `npm run build` and `npm start`.
+Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Local dev and Render still use Express (`npm start`), which mirrors the same `/api` paths.
 
 ## What you need
 

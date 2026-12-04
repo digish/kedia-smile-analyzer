@@ -2,10 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ScoredStock, Weights } from '../shared/types.ts';
-import { DEFAULT_WEIGHTS } from '../shared/types.ts';
-import { fetchMany } from './fetchStock.ts';
-import { scoreStocks } from '../src/scoring/index.ts';
+import { AnalyzeError, runAnalyze } from './analyzeRequest.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, '..', 'dist');
@@ -22,25 +19,14 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.post('/api/analyze', async (req, res) => {
-  const body = req.body as { symbols?: string[]; weights?: Weights };
-  const symbols = Array.isArray(body.symbols) ? body.symbols : [];
-  const weights: Weights = { ...DEFAULT_WEIGHTS, ...body.weights };
-
-  if (symbols.length === 0) {
-    res.status(400).json({ error: 'symbols required' });
-    return;
-  }
-
-  if (symbols.length > 25) {
-    res.status(400).json({ error: 'max 25 symbols per request' });
-    return;
-  }
-
   try {
-    const metrics = await fetchMany(symbols);
-    const scored: ScoredStock[] = scoreStocks(metrics, weights);
-    res.json({ results: scored, weights });
+    const data = await runAnalyze(req.body);
+    res.json(data);
   } catch (err) {
+    if (err instanceof AnalyzeError) {
+      res.status(err.status).json({ error: err.message });
+      return;
+    }
     const message = err instanceof Error ? err.message : 'analyze failed';
     res.status(500).json({ error: message });
   }

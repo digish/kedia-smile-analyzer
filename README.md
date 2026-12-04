@@ -12,7 +12,7 @@ Educational Vijay Kedia–style stock screener for **NSE** symbols. Paste a watc
 2. Tap **Analyze watchlist**, then **Share → Add to Home Screen** for a full-screen PWA icon.
 3. Works on cellular or any Wi‑Fi — no dev server or Mac required.
 
-The production server serves the React UI and Yahoo-backed `/api` on the **same origin**, so Analyze works from the home-screen app.
+The React UI calls same-origin `/api/analyze`. On **Cursor Apps**, routes live in `app/api/**/route.ts`; `npm start` serves the same API locally and on Render.
 
 ## Quick start (developers)
 
