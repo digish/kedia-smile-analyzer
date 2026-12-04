@@ -21,6 +21,7 @@ app.get('/api/health', (_req, res) => {
     service: 'kedia-smile-analyzer',
     analyzeRoute: true,
     version: BUILD_META.version,
+    buildNumber: BUILD_META.buildNumber,
     gitSha: BUILD_META.gitSha,
     builtAt: BUILD_META.builtAt,
   });
@@ -33,6 +34,7 @@ app.get('/api/debug', (_req, res) => {
     analyzeRoute: true,
     routes: ['GET /api/health', 'GET /api/version', 'GET /api/debug', 'POST /api/analyze'],
     version: BUILD_META.version,
+    buildNumber: BUILD_META.buildNumber,
     gitSha: BUILD_META.gitSha,
     builtAt: BUILD_META.builtAt,
   });
@@ -41,6 +43,7 @@ app.get('/api/debug', (_req, res) => {
 app.get('/api/version', (_req, res) => {
   res.json({
     version: BUILD_META.version,
+    buildNumber: BUILD_META.buildNumber,
     gitSha: BUILD_META.gitSha,
     builtAt: BUILD_META.builtAt,
   });
