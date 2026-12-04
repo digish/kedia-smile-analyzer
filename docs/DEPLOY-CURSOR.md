@@ -2,7 +2,7 @@
 
 Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Handlers must be **edge-compatible** (Web `fetch` only) and should import shared code from `shared/` (not `server/` — Express-only). Analyze logic lives in `shared/analyze/`; Yahoo fetch is there too. Local dev and Render use Express (`npm start`), which mirrors the same `/api` paths.
 
-After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyzeRoute":true}`; `GET /api/debug` → JSON with `buildNumber` and `gitSha`; `POST /api/analyze` with symbols → 200 scores. Footer shows `v1.0.0 · build N · <sha> · built …` when `scripts/write-build-meta.mjs` ran (also from the Vite `buildStart` hook on `vite build` only).
+After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyzeRoute":true}`; `GET /api/debug` → JSON with `buildNumber` and `gitSha`; `POST /api/analyze` with symbols → 200 scores. Static watchlist report: `/watchlist.html` or `GET /api/reports/watchlist` (same HTML; useful if subdirectory static paths are rewritten). Footer shows `v1.0.0 · build N · <sha> · built …` when `scripts/write-build-meta.mjs` ran (also from the Vite `buildStart` hook on `vite build` only).
 
 **Build number:** `build-number.json` in the repo root holds a monotonic counter. It increments once per production `vite build` (Vite `buildStart` with `--increment`), not on `npm run dev` / HMR. CI may override via `GITHUB_RUN_NUMBER`, `BUILD_NUMBER`, or `CI_BUILD_NUMBER` without touching the file.
 
@@ -20,7 +20,7 @@ After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyz
    - **Desktop Cursor** → same agent chat (mobile web sometimes hides the card — try desktop or wider browser).
 3. In the **Publish App** dialog:
    - Slug: **`kedia-smile`** (edit only if this name is taken).
-   - Access: **Public** (anyone with the link; needed for iPhone without Cursor sign-in every visit).
+   - Access: **Public** (anyone with the link; needed for iPhone without Cursor sign-in every visit). **Private** apps show a Cursor sign-in gate first — open **Publish settings** and switch to Public if links fail on phone Safari.
    - Accept **publishing terms** in the dialog (required once).
 4. Wait for security checks. If they fail, fix the listed issues in the repo, push to `main`, and ask the agent to **republish**.
 
