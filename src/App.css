@@ -384,3 +384,16 @@ td.strong {
   text-align: center;
   padding-bottom: var(--safe-bottom);
 }
+
+.disclaimer p {
+  margin: 0.35rem 0 0;
+}
+
+.build-version {
+  margin: 0;
+  font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  opacity: 0.9;
+}
