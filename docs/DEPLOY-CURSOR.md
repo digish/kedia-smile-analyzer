@@ -2,7 +2,9 @@
 
 Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Handlers must be **edge-compatible** (Web `fetch` only) and should import shared code from `shared/` (not `server/` — Express-only). Analyze logic lives in `shared/analyze/`; Yahoo fetch is there too. Local dev and Render use Express (`npm start`), which mirrors the same `/api` paths.
 
-After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyzeRoute":true}`; `GET /api/debug` → JSON with `gitSha`; `POST /api/analyze` with symbols → 200 scores. Footer shows commit sha when the build step ran `scripts/write-build-meta.mjs` (also triggered from the Vite `buildStart` hook).
+After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyzeRoute":true}`; `GET /api/debug` → JSON with `buildNumber` and `gitSha`; `POST /api/analyze` with symbols → 200 scores. Footer shows `v1.0.0 · build N · <sha> · built …` when `scripts/write-build-meta.mjs` ran (also from the Vite `buildStart` hook on `vite build` only).
+
+**Build number:** `build-number.json` in the repo root holds a monotonic counter. It increments once per production `vite build` (Vite `buildStart` with `--increment`), not on `npm run dev` / HMR. CI may override via `GITHUB_RUN_NUMBER`, `BUILD_NUMBER`, or `CI_BUILD_NUMBER` without touching the file.
 
 ## What you need
 

@@ -5,7 +5,10 @@ const label = formatVersionLabel(BUILD_META);
 
 export function BuildVersion() {
   return (
-    <p className="build-version" title={`Build ID ${BUILD_META.builtAt}`}>
+    <p
+      className="build-version"
+      title={`Build #${BUILD_META.buildNumber} · ${BUILD_META.builtAt}`}
+    >
       {label}
     </p>
   );

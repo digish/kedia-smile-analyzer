@@ -9,6 +9,7 @@ export async function GET(request: Request) {
     service: 'kedia-smile-analyzer',
     analyzeRoute: true,
     version: BUILD_META.version,
+    buildNumber: BUILD_META.buildNumber,
     gitSha: BUILD_META.gitSha,
     builtAt: BUILD_META.builtAt,
   });
