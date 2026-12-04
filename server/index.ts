@@ -100,8 +100,25 @@ app.post('/api/analyze', async (req, res) => {
 });
 
 if (isProd) {
-  app.use(express.static(distDir, { index: false, maxAge: '1h' }));
+  const immutableAsset = /\.[a-f0-9]{8}\.(js|css)$/i;
+  app.use(
+    express.static(distDir, {
+      index: false,
+      etag: true,
+      setHeaders(res, filePath) {
+        if (immutableAsset.test(filePath) || filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          return;
+        }
+        if (filePath.endsWith('index.html') || filePath.endsWith('manifest.webmanifest')) {
+          res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        }
+      },
+    }),
+  );
   app.get(/^(?!\/api\/).*/, (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
