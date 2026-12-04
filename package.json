@@ -8,7 +8,7 @@
     "dev": "node scripts/write-build-meta.mjs && concurrently -k -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
     "dev:web": "vite",
     "dev:api": "tsx watch server/index.ts",
-    "build": "node scripts/write-build-meta.mjs && tsc -b && vite build",
+    "build": "tsc -b && vite build",
     "start": "NODE_ENV=production tsx server/index.ts",
     "start:api": "tsx server/index.ts",
     "lint": "oxlint",

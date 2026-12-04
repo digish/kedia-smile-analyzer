@@ -1,5 +1,9 @@
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const increment = process.argv.includes('--increment');
@@ -10,15 +14,48 @@ function shortSha(value) {
   return trimmed.length > 12 ? trimmed.slice(0, 7) : trimmed;
 }
 
+function readGitShaFromDotGit() {
+  const gitPath = path.join(repoRoot, '.git');
+  if (!existsSync(gitPath)) return null;
+
+  try {
+    let head = readFileSync(path.join(gitPath, 'HEAD'), 'utf8').trim();
+    if (head.startsWith('ref: ')) {
+      const refRel = head.slice('ref: '.length);
+      const refFile = path.join(gitPath, refRel);
+      if (existsSync(refFile)) {
+        head = readFileSync(refFile, 'utf8').trim();
+      } else if (existsSync(path.join(gitPath, 'packed-refs'))) {
+        const packed = readFileSync(path.join(gitPath, 'packed-refs'), 'utf8');
+        const prefix = refRel + ' ';
+        for (const line of packed.split('\n')) {
+          if (line.startsWith(prefix)) {
+            head = line.slice(prefix.length).trim();
+            break;
+          }
+        }
+      }
+    }
+    return shortSha(head);
+  } catch {
+    return null;
+  }
+}
+
 function resolveGitSha() {
   const envKeys = [
     'CURSOR_GIT_COMMIT_SHA',
     'CURSOR_COMMIT_SHA',
+    'CURSOR_GIT_SHA',
+    'CURSOR_SOURCE_COMMIT',
     'SOURCE_COMMIT',
+    'SOURCE_VERSION',
     'GITHUB_SHA',
     'GITHUB_COMMIT_SHA',
-    'VERCEL_GIT_COMMIT_SHA',
+    'GIT_COMMIT',
+    'GIT_COMMIT_SHA',
     'COMMIT_SHA',
+    'VERCEL_GIT_COMMIT_SHA',
     'RENDER_GIT_COMMIT',
   ];
   for (const key of envKeys) {
@@ -30,8 +67,17 @@ function resolveGitSha() {
     }
   }
 
+  const fromFiles = readGitShaFromDotGit();
+  if (fromFiles) {
+    console.log(`build meta gitSha from .git/HEAD: ${fromFiles}`);
+    return fromFiles;
+  }
+
   try {
-    const sha = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+    const sha = execSync('git rev-parse --short HEAD', {
+      encoding: 'utf8',
+      cwd: repoRoot,
+    }).trim();
     console.log(`build meta gitSha from git: ${sha}`);
     return sha;
   } catch {

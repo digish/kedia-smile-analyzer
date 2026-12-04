@@ -33,6 +33,12 @@ After publish, signed-in smoke tests: `GET /api/analyze` → `{"ok":true,"analyz
 
 The agent **cannot** click Publish for you. The **HTTPS URL** is shown only after you confirm publish — do not use guessed links.
 
+### Footer still shows an old build after Publish
+
+Confirming Publish ships the **proposal’s commit**, not necessarily the latest `main` if an older card was pending. Dismiss stale proposals, ensure `main` is merged, then republish **once** from a fresh agent `publish-app` call.
+
+The footer prefers **Live ·** text from `GET /api/version` (always fresh on the server). If you see a yellow banner, Safari or a Home Screen shortcut is caching an old JS shell — refresh or clear site data (see below). View page source for `<meta name="x-kedia-deploy" …>` on the live HTML shell.
+
 ## Use on iPhone after publish
 
 1. Open the **HTTPS URL** from the publish success message in **Safari**.

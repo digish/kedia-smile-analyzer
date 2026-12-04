@@ -389,6 +389,21 @@ td.strong {
   margin: 0.35rem 0 0;
 }
 
+.build-version-wrap {
+  margin: 0;
+}
+
+.build-version-stale-banner {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #1a1208;
+  background: #f5c542;
+  border: 1px solid #d4a017;
+}
+
 .build-version {
   margin: 0;
   font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
@@ -396,6 +411,15 @@ td.strong {
   letter-spacing: 0.02em;
   color: var(--muted);
   opacity: 0.9;
+}
+
+.build-version-server {
+  color: var(--accent);
+}
+
+.build-version-shell {
+  color: var(--muted);
+  opacity: 0.75;
 }
 
 .build-version-live {
