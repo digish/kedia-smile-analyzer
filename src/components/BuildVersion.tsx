@@ -7,6 +7,7 @@ const embeddedLabel = formatVersionLabel(BUILD_META);
 interface LiveVersion {
   buildNumber: number;
   gitSha: string;
+  builtAt?: string;
 }
 
 export function BuildVersion() {
@@ -34,21 +35,51 @@ export function BuildVersion() {
     live != null &&
     (live.buildNumber !== BUILD_META.buildNumber || live.gitSha !== BUILD_META.gitSha);
 
+  const liveMeta =
+    live != null
+      ? {
+          version: BUILD_META.version,
+          buildNumber: live.buildNumber,
+          gitSha: live.gitSha,
+          builtAt: live.builtAt ?? BUILD_META.builtAt,
+        }
+      : null;
+
+  const displayLabel = liveMeta ? formatVersionLabel(liveMeta) : embeddedLabel;
+
   const title = [
-    `Embedded · build #${BUILD_META.buildNumber} · ${BUILD_META.gitSha}`,
-    live ? `Server · build #${live.buildNumber} · ${live.gitSha}` : fetchFailed ? 'Server version unavailable' : 'Checking server…',
+    `Shell · build #${BUILD_META.buildNumber} · ${BUILD_META.gitSha}`,
+    live
+      ? `Server · build #${live.buildNumber} · ${live.gitSha}`
+      : fetchFailed
+        ? 'Server version unavailable'
+        : 'Checking server…',
     BUILD_META.builtAt,
   ].join('\n');
 
   return (
-    <p className="build-version" title={title}>
-      {embeddedLabel}
+    <div className="build-version-wrap">
       {stale && live && (
-        <span className="build-version-live">
-          {' '}
-          · live server: build {live.buildNumber} · {live.gitSha}
-        </span>
+        <p className="build-version-stale-banner" role="status">
+          Newer release is live on the server — pull down to refresh Safari, or remove the Home
+          Screen icon and reopen this URL.
+        </p>
       )}
-    </p>
+      <p className="build-version" title={title}>
+        {live ? (
+          <>
+            <span className="build-version-server">Live · {displayLabel}</span>
+            {stale && (
+              <span className="build-version-shell">
+                {' '}
+                (cached shell: build {BUILD_META.buildNumber} · {BUILD_META.gitSha})
+              </span>
+            )}
+          </>
+        ) : (
+          embeddedLabel
+        )}
+      </p>
+    </div>
   );
 }
