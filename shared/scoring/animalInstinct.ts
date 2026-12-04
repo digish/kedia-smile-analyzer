@@ -1,4 +1,4 @@
-import type { RawStockMetrics } from '../../shared/types.ts';
+import type { RawStockMetrics } from '../types.ts';
 import { average, clamp, higherIsBetter } from './utils.ts';
 
 export interface AnimalInstinctResult {

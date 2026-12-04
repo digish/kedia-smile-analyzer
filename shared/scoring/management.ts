@@ -1,4 +1,4 @@
-import type { RawStockMetrics } from '../../shared/types.ts';
+import type { RawStockMetrics } from '../types.ts';
 import { average, higherIsBetter } from './utils.ts';
 
 export interface ManagementResult {
