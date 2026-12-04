@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { analyzeSymbols } from './api/analyze.ts';
+import { BuildVersion } from './components/BuildVersion.tsx';
 import { FactorCharts } from './components/FactorCharts.tsx';
 import { ResultsTable } from './components/ResultsTable.tsx';
 import { SymbolInput } from './components/SymbolInput.tsx';
@@ -125,8 +126,11 @@ export default function App() {
       </div>
 
       <footer className="disclaimer">
-        Data via Yahoo Finance (delayed). Methodology uses transparent heuristics on public
-        fundamentals — verify before acting.
+        <BuildVersion />
+        <p>
+          Data via Yahoo Finance (delayed). Methodology uses transparent heuristics on public
+          fundamentals — verify before acting.
+        </p>
       </footer>
     </div>
   );
