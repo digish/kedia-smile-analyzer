@@ -1,6 +1,6 @@
 # Deploy on Cursor Apps (iPhone / public HTTPS)
 
-Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Local dev and Render still use Express (`npm start`), which mirrors the same `/api` paths.
+Vite builds the UI (`dist/`). **Cursor Apps** serves that static output and runs server routes from `app/api/**/route.ts` (for example `POST /api/analyze`). Route handlers must be **edge-compatible** (Web `fetch` only — no Node-only packages in the import tree). Yahoo data uses `server/yahooChart.ts` / `server/yahooSession.ts`. Local dev and Render still use Express (`npm start`), which mirrors the same `/api` paths.
 
 ## What you need
 
